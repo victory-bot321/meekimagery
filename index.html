@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meek Imagery Studio – Videographer</title>
+
+    <!-- Google Fonts: Great Vibes for cursive logo with long decorative ends -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ---------- SCROLLBAR ---------- */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #888;
+        }
+
+        /* ---------- NAVIGATION ---------- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.3s ease;
+        }
+
+        .navbar .logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+            position: relative;
+        }
+
+        .navbar .logo::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            opacity: 0.4;
+        }
+
+        .navbar .logo span {
+            display: inline-block;
+            transform: scale(1.02);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s ease, transform 0.2s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: #fff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links .contact-cta {
+            background: #fff;
+            color: #000;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 1.2px;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .nav-links .contact-cta:hover {
+            background: #ccc;
+            color: #000;
+            transform: scale(1.04);
+        }
+        .nav-links .contact-cta::after {
+            display: none;
+        }
+
+        /* Hamburger (mobile) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+
+        /* ---------- HERO / VIDEO BACKGROUND ---------- */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #0a0a0a;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 0;
+            opacity: 0.75;
+            filter: grayscale(0.15) contrast(1.05);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        /* subtle enhancement on hover, but video keeps playing */
+        .hero:hover .hero-video {
+            opacity: 0.95;
+            transform: translate(-50%, -50%) scale(1.02);
+            filter: grayscale(0) contrast(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.70) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 820px;
+            padding: 0 2rem;
+            pointer-events: none;
+        }
+
+        .hero-content .subtitle {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.4rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        .hero-content h1 {
+            font-size: 4.8rem;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            line-height: 1.05;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content h1 .highlight {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400;
+            font-size: 5.2rem;
+            display: inline-block;
+            background: linear-gradient(135deg, #ffffff 40%, #aaaaaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 540px;
+            margin: 0 auto 2rem;
+            letter-spacing: 0.5px;
+            line-height: 1.7;
+        }
+
+        .hero-content .hero-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 0.4rem 1.6rem;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ---------- SECTION COMMON ---------- */
+        section {
+            padding: 5rem 0;
+            background: #000;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.25);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title .cursive {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400;
+            font-size: 3.4rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .section-sub {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.4);
+            max-width: 520px;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.15);
+            margin: 0.8rem 0 1.8rem 0;
+        }
+
+        .section-divider.light {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ---------- SERVICES ---------- */
+        #services {
+            background: #0a0a0a;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 2rem 1.8rem;
+            text-align: center;
+            transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .service-card .icon {
+            font-size: 2.2rem;
+            color: rgba(255, 255, 255, 0.3);
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .service-card h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.3rem;
+        }
+
+        .service-card p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.35);
+            font-weight: 300;
+        }
+
+        /* ---------- GALLERY ---------- */
+        #gallery {
+            background: #000;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #111;
+            border-radius: 6px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+            filter: grayscale(0.6) contrast(1.05);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+            filter: grayscale(0) contrast(1.1);
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .gallery-item .overlay i {
+            font-size: 1.6rem;
+            color: rgba(255, 255, 255, 0.6);
+            transform: scale(0.8);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .overlay i {
+            transform: scale(1);
+        }
+
+        /* ---------- CONTACT ---------- */
+        #contact {
+            background: #0a0a0a;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .contact-info {
+            flex: 1 1 300px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info .cursive-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.4);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+            max-width: 380px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .contact-details .item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s ease;
+        }
+
+        .contact-details .item:hover {
+            color: #fff;
+        }
+
+        .contact-details .item i {
+            width: 22px;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .contact-details .item a {
+            transition: color 0.3s ease;
+        }
+
+        .contact-details .item a:hover {
+            color: #fff;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-row a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-row a:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .contact-extra {
+            flex: 1 1 300px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 2rem 2.2rem;
+        }
+
+        .contact-extra .label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.2);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-extra .big-number {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-extra .big-number a {
+            transition: color 0.3s ease;
+        }
+        .contact-extra .big-number a:hover {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .contact-extra .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.65rem 1.6rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .contact-extra .whatsapp-btn:hover {
+            background: #25D366;
+            border-color: #25D366;
+            color: #fff;
+            transform: scale(1.02);
+        }
+
+        .contact-extra .whatsapp-btn i {
+            font-size: 1.1rem;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            background: #000;
+        }
+
+        .footer p {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .footer .footer-logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.15);
+            margin-bottom: 0.3rem;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.8rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .hero-content h1 {
+                font-size: 3.4rem;
+            }
+            .hero-content h1 .highlight {
+                font-size: 3.8rem;
+            }
+            .hero-content .subtitle {
+                font-size: 1.8rem;
+            }
+            .navbar .logo {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .section-title .cursive {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* mobile nav */
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.97);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 1.8rem;
+                padding: 3rem 2rem;
+                transition: right 0.4s ease;
+                border-left: 1px solid rgba(255, 255, 255, 0.05);
+                align-items: flex-start;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1rem;
+            }
+
+            .nav-links .contact-cta {
+                background: transparent;
+                color: #fff;
+                padding: 0;
+                border: none;
+                font-size: 1rem;
+                font-weight: 600;
+                letter-spacing: 1.2px;
+            }
+            .nav-links .contact-cta:hover {
+                background: transparent;
+                color: rgba(255, 255, 255, 0.6);
+                transform: none;
+            }
+
+            .hamburger {
+                display: flex;
+                z-index: 1100;
+            }
+
+            .hamburger.open span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            .hamburger.open span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.open span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .hero-content h1 {
+                font-size: 2.6rem;
+            }
+            .hero-content h1 .highlight {
+                font-size: 3rem;
+            }
+            .hero-content .subtitle {
+                font-size: 1.5rem;
+            }
+            .hero-content p {
+                font-size: 0.95rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.6rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .section-title .cursive {
+                font-size: 2.2rem;
+            }
+
+            .contact-wrapper {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .contact-extra {
+                padding: 1.5rem;
+            }
+
+            .navbar {
+                padding: 0.8rem 1.2rem;
+            }
+            .navbar .logo {
+                font-size: 1.6rem;
+            }
+
+            section {
+                padding: 3.5rem 0;
+            }
+            .container {
+                padding: 0 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-content h1 .highlight {
+                font-size: 2.4rem;
+            }
+            .hero-content .subtitle {
+                font-size: 1.2rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+            .service-card {
+                padding: 1.2rem 1rem;
+            }
+            .service-card .icon {
+                font-size: 1.6rem;
+            }
+            .service-card h4 {
+                font-size: 0.9rem;
+            }
+            .gallery-grid {
+                gap: 0.4rem;
+            }
+            .contact-extra .big-number {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* ---------- ANIMATION HELPERS ---------- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+        .fade-up.delay-1 {
+            animation-delay: 0.15s;
+        }
+        .fade-up.delay-2 {
+            animation-delay: 0.3s;
+        }
+        .fade-up.delay-3 {
+            animation-delay: 0.45s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="logo" aria-label="Meek Imagery Studio logo">
+            <span>Meek Imagery</span>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact" class="contact-cta">Let's Talk</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ========== HERO / VIDEO BACKGROUND ========== -->
+    <section class="hero" id="hero">
+        <!-- 
+            Your 34‑second video: place it inside a 'videos' folder.
+            File name must be: meek-imagery-bg.mp4
+        -->
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto">
+            <source src="meek-imagery-bg.MP4" type="video/mp4" />
+            Your browser does not support the video tag.
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="subtitle fade-up">capturing moments</p>
+            <h1 class="fade-up delay-1">
+                <span class="highlight">Meek</span> Imagery
+            </h1>
+            <p class="fade-up delay-2">
+                Pre‑events · Events · Fashion · Portraits &amp; more —<br />
+                visual storytelling with soul.
+            </p>
+            <span class="hero-tag fade-up delay-3">✦ videography &amp; photography</span>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section id="services">
+        <div class="container">
+            <div class="section-label">what we do</div>
+            <h2 class="section-title">
+                <span class="cursive">craft</span> &amp; vision
+            </h2>
+            <div class="section-divider"></div>
+            <p class="section-sub">
+                From intimate pre‑events to high‑energy fashion shows, we bring your story to life through the lens.
+            </p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="icon"><i class="fas fa-calendar-check"></i></span>
+                    <h4>Pre‑Events</h4>
+                    <p>Engagements, bridal showers, rehearsals &amp; more.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon"><i class="fas fa-glass-cheers"></i></span>
+                    <h4>Events</h4>
+                    <p>Weddings, birthdays, corporate &amp; private celebrations.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon"><i class="fas fa-tshirt"></i></span>
+                    <h4>Fashion</h4>
+                    <p>Runway, lookbooks, editorials &amp; brand campaigns.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon"><i class="fas fa-camera-retro"></i></span>
+                    <h4>Portraits</h4>
+                    <p>Studio &amp; location portraits with a cinematic touch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-label">portfolio</div>
+            <h2 class="section-title">
+                <span class="cursive">visual</span> stories
+            </h2>
+            <div class="section-divider"></div>
+            <p class="section-sub">
+                A selection of recent work — 8 frames, 2 rows, 4 columns.
+            </p>
+
+            <div class="gallery-grid">
+                <!-- 
+                    Your 8 photos: place them inside an 'images' folder.
+                    File names: gallery-1.jpg through gallery-8.jpg.
+                    (square / 1:1 ratio works best)
+                -->
+                <div class="gallery-item">
+                    <img src="gallery-1.jpg" alt="Gallery image 1" loading="lazy" />
+                    <div class="overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="gallery-2.jpg" alt="Gallery image 2" loading="lazy" />
+                    <div class="overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="gallery-3.jpg" alt="Gallery image 3" loading="lazy" />
+                    <div class="overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="gallery-4.jpg" alt="Gallery image 4" loading="lazy" />
+                    <div class="overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="gallery-5.jpg" alt="Gallery image 5" loading="lazy" />
+                    <div class="overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="gallery-6.jpg" alt="Gallery image 6" loading="lazy" />
+                    <div class="overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="gallery-7.jpg" alt="Gallery image 7" loading="lazy" />
+                    <div class="overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="gallery-8.jpg" alt="Gallery image 8" loading="lazy" />
+                    <div class="overlay"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-label">get in touch</div>
+            <h2 class="section-title">
+                <span class="cursive">let's</span> connect
+            </h2>
+            <div class="section-divider"></div>
+            <p class="section-sub">
+                Reach out to discuss your next project — we'd love to hear from you.
+            </p>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <span class="cursive-name">Meek Imagery Studio</span>
+                    <h3>Tell your story <br />through film.</h3>
+                    <p>
+                        Whether it's a wedding, a fashion show, or a personal portrait —
+                        we capture the moments that matter.
+                    </p>
+
+                    <div class="contact-details">
+                        <div class="item">
+                            <i class="fas fa-phone-alt"></i>
+                            <a href="tel:+2348113850060">+234 811 385 0060</a>
+                        </div>
+                        <div class="item">
+                            <i class="fab fa-whatsapp"></i>
+                            <a href="https://wa.me/2348113850060" target="_blank" rel="noopener noreferrer">
+                                +234 811 385 0060
+                            </a>
+                        </div>
+                        <div class="item">
+                            <i class="fab fa-instagram"></i>
+                            <a href="https://instagram.com/meekimagerystudio" target="_blank" rel="noopener noreferrer">
+                                @meekimagerystudio
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="social-row">
+                        <a href="https://instagram.com/meekimagerystudio" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/2348113850060" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:+2348113850060" aria-label="Phone">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-extra">
+                    <div class="label">reach out directly</div>
+                    <div class="big-number">
+                        <a href="tel:+2348113850060">+234 811 385 0060</a>
+                    </div>
+                    <div style="font-size:0.85rem; color:rgba(255,255,255,0.25); margin-bottom:0.8rem;">
+                        <i class="fas fa-clock" style="margin-right:0.4rem;"></i> Available Mon–Sat, 9AM–8PM
+                    </div>
+                    <a href="https://wa.me/2348113850060" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                    </a>
+                    <div style="margin-top:1.2rem; font-size:0.7rem; color:rgba(255,255,255,0.12); letter-spacing:0.5px;">
+                        <i class="fas fa-camera"></i>  &nbsp;meekimagerystudio
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-logo">Meek Imagery</div>
+        <p>&copy; 2026 Meek Imagery Studio — crafted with <i class="fas fa-heart" style="color:rgba(255,255,255,0.1);"></i></p>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- 1. MOBILE HAMBURGER MENU ----------
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            if (hamburger && navLinks) {
+                hamburger.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const isOpen = navLinks.classList.toggle('open');
+                    hamburger.classList.toggle('open');
+                    hamburger.setAttribute('aria-expanded', isOpen);
+                });
+
+                navLinks.querySelectorAll('a').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        navLinks.classList.remove('open');
+                        hamburger.classList.remove('open');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                    });
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (navLinks.classList.contains('open')) {
+                        const target = e.target;
+                        if (!navLinks.contains(target) && !hamburger.contains(target)) {
+                            navLinks.classList.remove('open');
+                            hamburger.classList.remove('open');
+                            hamburger.setAttribute('aria-expanded', 'false');
+                        }
+                    }
+                });
+            }
+
+            // ---------- 2. GALLERY LIGHTBOX (open image in new tab) ----------
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            galleryItems.forEach(function(item) {
+                const img = item.querySelector('img');
+                item.addEventListener('click', function(e) {
+                    if (img && img.src) {
+                        window.open(img.src, '_blank');
+                    }
+                });
+
+                item.setAttribute('tabindex', '0');
+                item.setAttribute('role', 'button');
+                item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (img && img.src) {
+                            window.open(img.src, '_blank');
+                        }
+                    }
+                });
+            });
+
+            // ---------- 3. SMOOTH SCROLL FOR NAV LINKS ----------
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        const navHeight = document.querySelector('.navbar')?.offsetHeight || 80;
+                        const top = targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                        window.scrollTo({ top: top, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            console.log('Meek Imagery Studio — video autoplays on load.');
+        })();
+    </script>
+
+</body>
+</html>
